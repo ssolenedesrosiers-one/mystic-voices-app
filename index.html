@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mystic & Esoteric Quote Deck</title>
+  <title>Catholic Prayer &amp; Mystic Quote Deck</title>
   <style>
     :root {
       --bg-color: #0b0d12;
@@ -114,6 +114,14 @@
       margin-bottom: 20px;
     }
 
+    .title-text {
+      font-size: 1.05rem;
+      color: var(--accent-color);
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
     .author {
       font-size: 1rem;
       color: var(--accent-color);
@@ -194,10 +202,11 @@
 
   <div class="container">
     <header>
-      <h1>Inner Sanctuary</h1>
+      <h1>Catholic Prayer Deck</h1>
     </header>
 
     <div class="card" id="quote-card">
+      <div class="title-text" id="title-text"></div>
       <div class="quote-text" id="quote-text">Loading reflection...</div>
       <div class="author" id="author-text"></div>
       <div class="meta-info" id="meta-text"></div>
@@ -235,11 +244,13 @@
       const randomIndex = Math.floor(Math.random() * quotes.length);
       const item = quotes[randomIndex];
 
+      document.getElementById('title-text').innerText = item.title || '';
       document.getElementById('quote-text').innerText = `“${item.quote}”`;
       document.getElementById('author-text').innerText = item.author;
       
       let meta = [];
-      if (item.tradition) meta.push(item.tradition);
+      if (item.category) meta.push(item.category);
+      if (item.tradition && !(item.category && item.tradition.startsWith('Catholic'))) meta.push(item.tradition);
       if (item.era) meta.push(item.era);
       document.getElementById('meta-text').innerText = meta.join(' • ');
 
@@ -254,7 +265,7 @@
         });
       }
 
-      document.getElementById('counter').innerText = `Quote #${item.id} of ${quotes.length}`;
+      document.getElementById('counter').innerText = `${quotes.length} prayers & reflections in the deck`;
     }
 
     // --- Theme Toggle Logic ---
